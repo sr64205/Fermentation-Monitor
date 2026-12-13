@@ -34,8 +34,8 @@ const float LDR_LUX_MAX_VALID = 7178.0f;
 // Capacitive sensor (RC time constant reset trigger)
 // ---------------------------------------------------------------------------
 const int CAP_THRESHOLD_COUNTS = 646;         // 63.2% of 1023
-const float CAP_CHARGE_R_OHMS = 1000000.0f;   // CALIBRATE ME: your actual charging resistor value
-unsigned long capTimeoutMicros = 200000UL;    // safety timeout so a bad press cannot hang the loop
+const float CAP_CHARGE_R_OHMS = 1000000.0f;   // 
+unsigned long capTimeoutMicros = 200000UL;    // 
 
 // ---------------------------------------------------------------------------
 // Kalman filter state (1D scalar, static model with no motion term)
@@ -47,8 +47,8 @@ struct KalmanState {
   float R;      // measurement noise (tune: higher = trusts prior estimate more)
 };
 
-KalmanState opacityFilter = { 0.0f, 1.0f, 0.5f, 4.0f };   // CALIBRATE ME: Q/R for LDR channel
-KalmanState tempFilter    = { 0.0f, 1.0f, 0.01f, 1.0f };  // CALIBRATE ME: Q/R for PCT2075 channel
+KalmanState opacityFilter = { 0.0f, 1.0f, 0.5f, 4.0f }; 
+KalmanState tempFilter    = { 0.0f, 1.0f, 0.01f, 1.0f };  
 bool filtersInitialized = false;
 
 float kalmanUpdate(KalmanState &kf, float rawMeasurement) {
