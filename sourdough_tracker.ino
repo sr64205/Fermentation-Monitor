@@ -37,9 +37,7 @@ const int CAP_THRESHOLD_COUNTS = 646;         // 63.2% of 1023
 const float CAP_CHARGE_R_OHMS = 1000000.0f;   // 
 unsigned long capTimeoutMicros = 200000UL;    // 
 
-// ---------------------------------------------------------------------------
 // Kalman filter state (1D scalar, static model with no motion term)
-// ---------------------------------------------------------------------------
 struct KalmanState {
   float x_est;  // current estimate
   float P;      // current estimate uncertainty
